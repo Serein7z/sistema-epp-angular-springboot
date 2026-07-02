@@ -1,6 +1,6 @@
 package com.utp.demo.security;
 
-import com.utp.demo.model.Usuario;
+import com.utp.demo.repository.UsuarioRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -22,33 +22,21 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
-import java.util.Map;
 
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity // <-- habilita @PreAuthorize en los controllers
 public class SecurityConfig {
 
-    private static final PasswordEncoder ENCODER = new BCryptPasswordEncoder();
-
-    // Usuarios en memoria con contraseña "1234" hasheada al cargar la clase
-    private static final Map<String, Usuario> USUARIOS = Map.of(
-        "admin", new Usuario("admin", ENCODER.encode("1234"), "ADMIN"),
-        "user",  new Usuario("user",  ENCODER.encode("1234"), "USER")
-    );
-
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return ENCODER;
+        return new BCryptPasswordEncoder();
     }
 
     @Bean
-    public UserDetailsService userDetailsService() {
-        return username -> {
-            Usuario u = USUARIOS.get(username);
-            if (u == null) throw new UsernameNotFoundException("Usuario no encontrado: " + username);
-            return u;
-        };
+    public UserDetailsService userDetailsService(UsuarioRepository usuarioRepository) {
+        return username -> usuarioRepository.findByUsername(username)
+            .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + username));
     }
 
     @Bean

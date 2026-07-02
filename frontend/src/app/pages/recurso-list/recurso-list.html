@@ -88,11 +88,23 @@
   (cerrado)="onCerradoPanel()">
 </app-recurso-form>
 
-<div class="confirmar-overlay" *ngIf="itemAEliminar" (click)="cancelarEliminacion()">
-  <div class="confirmar-caja glass" (click)="$event.stopPropagation()">
-    <h3>Eliminar registro</h3>
-    <p>¿Seguro que quieres eliminar este {{ config.singular.toLowerCase() }}? Esta acción no se puede deshacer.</p>
-    <div class="confirmar-acciones">
+<div class="modal-overlay" *ngIf="itemAEliminar" (click)="cancelarEliminacion()">
+  <div class="modal-caja" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-cerrar" (click)="cancelarEliminacion()" aria-label="Cerrar">
+      <i class="bx bx-x"></i>
+    </button>
+
+    <div class="modal-header">
+      <div class="modal-icono modal-icono-danger">
+        <i class="bx bx-trash"></i>
+      </div>
+      <div>
+        <h3>Eliminar registro</h3>
+        <p>¿Seguro que quieres eliminar este {{ config.singular.toLowerCase() }}? Esta acción no se puede deshacer.</p>
+      </div>
+    </div>
+
+    <div class="modal-acciones">
       <button class="btn-secundario" (click)="cancelarEliminacion()">Cancelar</button>
       <button class="btn-peligro" (click)="confirmarEliminacion()">Sí, eliminar</button>
     </div>

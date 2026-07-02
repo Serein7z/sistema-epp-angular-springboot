@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +15,14 @@ import { ToastService } from '../../core/services/toast.service';
 })
 export class Login {
   cargando = false;
+  saliendo = false;
   errorLogin = '';
+  mostrarPassword = false;
+
+  blobs = Array.from({ length: 14 }, (_, i) => ({
+    top: `${(i * 37) % 100}%`,
+    left: `${(i * 53) % 100}%`,
+  }));
 
   form;
 
@@ -22,17 +30,22 @@ export class Login {
     private fb: FormBuilder,
     private auth: AuthService,
     private router: Router,
-    private toast: ToastService
+    private toast: ToastService,
+    private theme: ThemeService
   ) {
     this.form = this.fb.group({
       username: ['', Validators.required],
       password: ['', Validators.required],
+      recordar: [false],
     });
   }
 
-  entrarComo(usuario: 'admin' | 'user'): void {
-    this.form.setValue({ username: usuario, password: '1234' });
-    this.enviar();
+  get temaOscuro(): boolean {
+    return this.theme.obtenerTema() === 'dark';
+  }
+
+  alternarTema(): void {
+    this.theme.alternar();
   }
 
   enviar(): void {
@@ -47,9 +60,9 @@ export class Login {
 
     this.auth.login(username!, password!).subscribe({
       next: () => {
-        this.cargando = false;
         this.toast.exito(`Bienvenido, ${username}`);
-        this.router.navigate(['/dashboard']);
+        this.saliendo = true;
+        setTimeout(() => this.router.navigate(['/dashboard']), 1800);
       },
       error: () => {
         this.cargando = false;

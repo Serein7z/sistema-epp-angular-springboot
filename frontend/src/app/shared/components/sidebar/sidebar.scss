@@ -12,42 +12,65 @@
 
 .marca {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 6px;
   padding: 6px 8px 22px;
   border-bottom: 1px solid var(--border-soft);
   margin-bottom: 18px;
 }
 
-.marca-icono {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+.marca-fila {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.marca-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.toggle-tema {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 13px;
-  color: white;
-  background: linear-gradient(140deg, var(--accent), var(--accent-2));
-  box-shadow: 0 6px 16px -4px var(--accent-glow);
+  font-size: 14px;
+  transition: border-color 0.18s ease;
+
+  &:hover { border-color: var(--accent); }
 }
 
-.marca-texto {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
+.marca-logo-texto {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
 
-  strong {
-    font-family: var(--font-display);
-    font-size: 14.5px;
-  }
-  span {
-    font-size: 11.5px;
-    color: var(--text-dim);
-    letter-spacing: 0.02em;
-  }
+.marca-logo-acento {
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 3px 10px -2px var(--accent-glow);
+}
+
+.marca-subtitulo {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
 }
 
 .seccion-titulo {
@@ -120,6 +143,8 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   transition: all 0.18s ease;
+
+  i { font-size: 15px; }
 }
 
 .nav-label {
@@ -203,7 +228,7 @@
 
   &.rol-admin {
     color: var(--accent-2);
-    background: rgba(56, 208, 201, 0.14);
+    background: var(--accent-soft);
   }
 }
 

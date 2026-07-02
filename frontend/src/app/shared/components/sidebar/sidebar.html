@@ -1,10 +1,15 @@
 <aside class="sidebar glass">
   <div class="marca">
-    <div class="marca-icono">EP</div>
-    <div class="marca-texto">
-      <strong>EcoWash EPP</strong>
-      <span>Control industrial</span>
+    <div class="marca-fila">
+      <div class="marca-logo">
+        <span class="marca-logo-texto">CheckSafe</span>
+        <span class="marca-logo-acento"></span>
+      </div>
+      <button type="button" class="toggle-tema" (click)="alternarTema()" aria-label="Cambiar tema">
+        <i class="bx" [class.bx-moon]="temaOscuro" [class.bx-sun]="!temaOscuro"></i>
+      </button>
     </div>
+    <span class="marca-subtitulo">Control industrial</span>
   </div>
 
   <div class="seccion-titulo">Panel</div>
@@ -30,6 +35,17 @@
         <span class="nav-conteo">{{ conteos[recurso.path] }}</span>
       </a>
     }
+  </nav>
+
+  <div class="seccion-titulo" *ngIf="esAdmin">Administración</div>
+  <nav class="nav" *ngIf="esAdmin">
+    <a routerLink="/usuarios" routerLinkActive="activo" class="nav-item">
+      <span class="nav-sigla"><i class="bx bx-user-circle"></i></span>
+      <span class="nav-label">
+        <strong>Usuarios</strong>
+        <small>Cuentas del sistema</small>
+      </span>
+    </a>
   </nav>
 
   <div class="usuario-box" *ngIf="sesion$ | async as sesion">

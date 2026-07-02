@@ -1,38 +1,53 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Notify } from 'notiflix';
 
-export interface Toast {
-  id: number;
-  mensaje: string;
-  tipo: 'exito' | 'error' | 'info';
-}
+Notify.init({
+  width: '340px',
+  position: 'right-top',
+  distance: '20px',
+  opacity: 1,
+  borderRadius: '14px',
+  timeout: 3500,
+  clickToClose: true,
+  fontFamily: "'Inter', sans-serif",
+  fontSize: '13.5px',
+  cssAnimationStyle: 'from-right',
+  cssAnimationDuration: 300,
+  useIcon: true,
+  success: {
+    background: '#1c2531',
+    textColor: '#eaf1fb',
+    childClassName: 'checksafe-toast-exito',
+    notiflixIconColor: '#10b981',
+    backOverlayColor: 'rgba(16, 185, 129, 0.15)',
+  },
+  failure: {
+    background: '#1c2531',
+    textColor: '#eaf1fb',
+    childClassName: 'checksafe-toast-error',
+    notiflixIconColor: '#f2637a',
+    backOverlayColor: 'rgba(242, 99, 122, 0.15)',
+  },
+  info: {
+    background: '#1c2531',
+    textColor: '#eaf1fb',
+    childClassName: 'checksafe-toast-info',
+    notiflixIconColor: '#10b981',
+    backOverlayColor: 'rgba(16, 185, 129, 0.15)',
+  },
+});
 
 @Injectable({ providedIn: 'root' })
 export class ToastService {
-  private contador = 0;
-  private toasts$ = new BehaviorSubject<Toast[]>([]);
-  toastsActuales$ = this.toasts$.asObservable();
-
-  private mostrar(mensaje: string, tipo: Toast['tipo']): void {
-    const id = ++this.contador;
-    const actuales = this.toasts$.value;
-    this.toasts$.next([...actuales, { id, mensaje, tipo }]);
-    setTimeout(() => this.cerrar(id), 3500);
-  }
-
   exito(mensaje: string): void {
-    this.mostrar(mensaje, 'exito');
+    Notify.success(mensaje);
   }
 
   error(mensaje: string): void {
-    this.mostrar(mensaje, 'error');
+    Notify.failure(mensaje);
   }
 
   info(mensaje: string): void {
-    this.mostrar(mensaje, 'info');
-  }
-
-  cerrar(id: number): void {
-    this.toasts$.next(this.toasts$.value.filter(t => t.id !== id));
+    Notify.info(mensaje);
   }
 }

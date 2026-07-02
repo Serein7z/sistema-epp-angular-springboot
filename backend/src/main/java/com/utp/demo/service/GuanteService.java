@@ -4,35 +4,28 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 
 import com.utp.demo.model.Guante;
+import com.utp.demo.repository.GuanteRepository;
 
 @Service
 public class GuanteService {
 
-    private List<Guante> lista = new ArrayList<>();
-        private int nextId = 6;
+    private final GuanteRepository repositorio;
 
-    public GuanteService() {
-        lista.add(new Guante(1, "Nitrilo",  "S", "Usado para cambio",  "Desgaste en dedos índice y medio, requiere reemplazo"));
-        lista.add(new Guante(2, "Cuero",    "M", "Nuevo",              "Entregado a operario Pedro Salinas - Área de metalmecánica"));
-        lista.add(new Guante(3, "Nitrilo",  "L", "En uso",             "Asignado a técnico Mario Flores - Área de químicos"));
-        lista.add(new Guante(4, "Kevlar",   "M", "Nuevo",              "Stock de seguridad para cortes - Área de corte y ensamble"));
-        lista.add(new Guante(5, "Cuero",    "L", "Dado de baja",       "Ruptura en la palma, no apto para uso"));
+    public GuanteService(GuanteRepository repositorio) {
+        this.repositorio = repositorio;
     }
 
     public List<Guante> listar() {
-        return lista;
+        return repositorio.findAll();
     }
 
     public Guante obtenerPorId(int id) {
-        return lista.stream()
-                .filter(g -> g.getId() == id)
-                .findFirst()
-                .orElse(null);
+        return repositorio.findById(id).orElse(null);
     }
-      public Guante guardar(Guante guante) {
-        guante.setId(nextId++);
-        lista.add(guante);
-        return guante;
+
+    public Guante guardar(Guante guante) {
+        guante.setId(0);
+        return repositorio.save(guante);
     }
 
     public Guante actualizar(int id, Guante datos) {
@@ -42,8 +35,12 @@ public class GuanteService {
         existente.setTalla(datos.getTalla());
         existente.setEstado(datos.getEstado());
         existente.setObservacion(datos.getObservacion());
-        return existente;
+        return repositorio.save(existente);
     }
 
-    public boolean eliminar(int id) { return lista.removeIf(g -> g.getId() == id); }
+    public boolean eliminar(int id) {
+        if (!repositorio.existsById(id)) return false;
+        repositorio.deleteById(id);
+        return true;
+    }
 }

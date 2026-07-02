@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import 'notiflix/dist/notiflix-3.2.8.min.css';
 
 :root {
   --bg-base: #0b0f14;
@@ -8,10 +9,10 @@
   --border-soft: rgba(148, 175, 209, 0.14);
   --border-strong: rgba(148, 175, 209, 0.28);
 
-  --accent: #2f7bf6;
-  --accent-soft: rgba(47, 123, 246, 0.16);
-  --accent-glow: rgba(47, 123, 246, 0.35);
-  --accent-2: #38d0c9;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent-glow: rgba(16, 185, 129, 0.35);
+  --accent-2: #34d399;
 
   --text-primary: #eaf1fb;
   --text-secondary: #92a3ba;
@@ -37,6 +38,22 @@
   --font-body: 'Inter', sans-serif;
 }
 
+:root[data-tema='light'] {
+  --bg-base: #f4f7fb;
+  --bg-panel: #ffffff;
+  --bg-panel-2: #f0f3f8;
+  --bg-elevated: #ffffff;
+  --border-soft: rgba(31, 45, 66, 0.1);
+  --border-strong: rgba(31, 45, 66, 0.2);
+
+  --text-primary: #14202f;
+  --text-secondary: #4b5b70;
+  --text-dim: #8593a6;
+
+  --shadow-card: 0 20px 45px -12px rgba(20, 32, 47, 0.22), 0 4px 12px -4px rgba(20, 32, 47, 0.12);
+  --shadow-panel: -18px 0 40px -14px rgba(20, 32, 47, 0.16);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -49,8 +66,8 @@ html, body {
 body {
   font-family: var(--font-body);
   background:
-    radial-gradient(circle at 12% 8%, rgba(47, 123, 246, 0.10), transparent 40%),
-    radial-gradient(circle at 88% 92%, rgba(56, 208, 201, 0.07), transparent 45%),
+    radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.10), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(52, 211, 153, 0.07), transparent 45%),
     var(--bg-base);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
@@ -92,6 +109,10 @@ input, select, textarea {
   border: 1px solid var(--border-soft);
 }
 
+:root[data-tema='light'] .glass {
+  background: rgba(255, 255, 255, 0.7);
+}
+
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -114,4 +135,125 @@ input, select, textarea {
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
   50%      { box-shadow: 0 0 0 6px transparent; }
+}
+
+// ---------- Notiflix: adaptado a la paleta del proyecto ----------
+
+.notiflix-notify {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  p {
+    font-family: var(--font-body) !important;
+  }
+}
+
+.checksafe-toast-exito,
+.checksafe-toast-info {
+  border-left: 3px solid var(--accent);
+}
+
+.checksafe-toast-error {
+  border-left: 3px solid var(--danger);
+}
+
+// ---------- Modal centrado: usado por formularios y confirmaciones ----------
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 32, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+  animation: fade-in 0.2s ease;
+}
+
+.modal-caja {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 32px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  animation: fade-up 0.25s ease;
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.18s ease;
+
+  &:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-right: 24px;
+
+  h3 { font-size: 17px; margin-bottom: 4px; }
+  p {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.5;
+
+    strong { color: var(--text-primary); }
+  }
+}
+
+.modal-etiqueta {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.modal-icono {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: white;
+  background: linear-gradient(140deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 18px -6px var(--accent-glow);
+}
+
+.modal-icono-danger {
+  background: linear-gradient(140deg, var(--danger), #c9435a);
+  box-shadow: 0 8px 18px -6px rgba(242, 99, 122, 0.35);
+}
+
+.modal-acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
 }

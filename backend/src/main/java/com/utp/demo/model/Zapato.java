@@ -1,11 +1,21 @@
 package com.utp.demo.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Zapato {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String marca;
     private int talla;
     private String estado;
     private String observacion;
+
+    public Zapato() {}
 
     public Zapato(int id, String marca, int talla, String estado, String observacion) {
         this.id = id;
