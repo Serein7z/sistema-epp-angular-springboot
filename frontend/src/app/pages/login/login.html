@@ -1,0 +1,48 @@
+<div class="login-escenario">
+  <div class="login-fondo">
+    <div class="grid-industrial"></div>
+  </div>
+
+  <div class="login-tarjeta glass">
+    <div class="login-marca">
+      <div class="login-icono">EP</div>
+      <h1>EcoWash EPP</h1>
+      <p>Sistema de control de equipos de protección personal</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" class="login-form">
+      <label class="campo">
+        <span>Usuario</span>
+        <input
+          type="text"
+          formControlName="username"
+          placeholder="admin"
+          autocomplete="username" />
+      </label>
+
+      <label class="campo">
+        <span>Contraseña</span>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="••••••"
+          autocomplete="current-password" />
+      </label>
+
+      <p class="login-error" *ngIf="errorLogin">{{ errorLogin }}</p>
+
+      <button type="submit" class="btn-primario" [disabled]="cargando">
+        <span *ngIf="!cargando">Ingresar</span>
+        <span *ngIf="cargando" class="mini-spin"></span>
+      </button>
+    </form>
+
+    <div class="accesos-rapidos">
+      <span>Acceso rápido de demo</span>
+      <div class="chips">
+        <button type="button" class="chip" (click)="entrarComo('admin')">admin · ADMIN</button>
+        <button type="button" class="chip" (click)="entrarComo('user')">user · USER</button>
+      </div>
+    </div>
+  </div>
+</div>

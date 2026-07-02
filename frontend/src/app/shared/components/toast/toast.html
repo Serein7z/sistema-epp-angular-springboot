@@ -1,0 +1,9 @@
+<div class="toast-stack">
+  @for (t of (toasts$ | async); track t.id) {
+    <div class="toast" [ngClass]="'toast-' + t.tipo">
+      <span class="toast-barra"></span>
+      <p>{{ t.mensaje }}</p>
+      <button (click)="cerrar(t.id)">×</button>
+    </div>
+  }
+</div>

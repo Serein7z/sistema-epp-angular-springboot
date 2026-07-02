@@ -1,0 +1,56 @@
+<div class="panel-overlay" [class.visible]="abierto" (click)="cerrar()"></div>
+
+<aside class="panel-lateral glass" [class.abierto]="abierto">
+  <ng-container *ngIf="form">
+    <header class="panel-header">
+      <div>
+        <span class="panel-etiqueta">{{ esEdicion ? 'Editar registro' : 'Nuevo registro' }}</span>
+        <h2>{{ config.singular }}</h2>
+      </div>
+      <button class="panel-cerrar" (click)="cerrar()">×</button>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" class="panel-form">
+      @for (campo of config.campos; track campo.key) {
+        <label class="campo">
+          <span>{{ campo.label }}</span>
+          <input
+            [type]="campo.tipo"
+            [formControlName]="campo.key"
+            [placeholder]="campo.placeholder ?? ''" />
+          @if (form.get(campo.key)?.invalid && form.get(campo.key)?.touched) {
+            <small class="campo-error">Este campo es obligatorio</small>
+          }
+        </label>
+      }
+
+      <label class="campo">
+        <span>Estado</span>
+        <select formControlName="estado">
+          @for (estado of estados; track estado) {
+            <option [value]="estado">{{ estado }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="campo">
+        <span>Observación</span>
+        <textarea
+          formControlName="observacion"
+          rows="3"
+          placeholder="Detalle, responsable, área asignada..."></textarea>
+        @if (form.get('observacion')?.invalid && form.get('observacion')?.touched) {
+          <small class="campo-error">Obligatorio, máximo 140 caracteres</small>
+        }
+      </label>
+
+      <div class="panel-acciones">
+        <button type="button" class="btn-secundario" (click)="cerrar()">Cancelar</button>
+        <button type="submit" class="btn-primario" [disabled]="guardando">
+          <span *ngIf="!guardando">{{ esEdicion ? 'Guardar cambios' : 'Agregar' }}</span>
+          <span *ngIf="guardando" class="mini-spin"></span>
+        </button>
+      </div>
+    </form>
+  </ng-container>
+</aside>
